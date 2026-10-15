@@ -113,35 +113,10 @@
       }
       .page > *:not(.rain-canvas) { position: relative; z-index: 1; }
 
-      /* —— Header (logo, same as services page) —— */
-      .page > .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        background: linear-gradient(to bottom, rgba(13, 16, 36, 0.92), rgba(13, 16, 36, 0.7));
-        border-bottom: 1px solid var(--line);
-      }
-      .header-inner {
-        position: relative;
-        max-width: 640px;
-        margin: 0 auto;
-        padding: 0.85rem 1rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .logo-img {
-        height: 44px;
-        width: auto;
-        display: block;
-      }
       .share-btn {
         position: absolute;
         right: 1rem;
-        top: 50%;
-        transform: translateY(-50%);
+        top: 1rem;
         width: 40px;
         height: 40px;
         border-radius: 999px;
@@ -158,12 +133,19 @@
       .share-btn svg { width: 18px; height: 18px; }
 
       /* —— Profile —— */
-      main {
+      /* Locked phone-width column — desktop shows the same profile as mobile */
+      .shell {
         flex: 1;
         width: 100%;
-        max-width: 580px;
+        max-width: 440px;
         margin: 0 auto;
-        padding: 2.75rem 1rem 3rem;
+        display: flex;
+        flex-direction: column;
+      }
+      main {
+        position: relative;
+        flex: 1;
+        padding: 3.5rem 1rem 2rem;
       }
       .profile {
         display: flex;
@@ -177,6 +159,7 @@
         height: 104px;
         border-radius: 50%;
         padding: 3px;
+        flex-shrink: 0;
         background: conic-gradient(from 210deg, var(--indigo), var(--pink), var(--lime), var(--cyan), var(--indigo));
         box-shadow: 0 0 36px rgba(69, 75, 221, 0.45);
         margin-bottom: 1.25rem;
@@ -188,7 +171,8 @@
         display: block;
         background: var(--white);
         border: 3px solid var(--navy);
-        object-fit: cover;
+        padding: 12px;
+        object-fit: contain;
       }
       .status-pill {
         display: inline-flex;
@@ -218,18 +202,18 @@
         50% { opacity: 0.35; }
       }
       .profile-name {
-        margin: 0 0 0.6rem;
-        font-size: clamp(1.9rem, 6vw, 2.5rem);
-        font-weight: 800;
-        line-height: 1.08;
-        letter-spacing: -0.035em;
-        color: var(--white);
+        margin: 0 0 0.85rem;
+        line-height: 0;
       }
-      .profile-name .accent { color: var(--indigo); }
+      .wordmark {
+        display: block;
+        width: min(260px, 72vw);
+        height: auto;
+      }
       .profile-bio {
         margin: 0;
-        max-width: 26rem;
-        font-size: 1rem;
+        max-width: 22rem;
+        font-size: 0.95rem;
         line-height: 1.6;
         color: var(--muted);
       }
@@ -366,6 +350,12 @@
 
       /* —— Services ticker (same as services page) —— */
       .ticker {
+        margin: 0 1rem;
+        border-left: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+        border-radius: 999px;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
         border-top: 1px solid var(--line);
         border-bottom: 1px solid var(--line);
         background: rgba(13, 16, 36, 0.7);
@@ -444,15 +434,6 @@
         to { opacity: 1; transform: none; }
       }
 
-      @media (max-width: 480px) {
-        main { padding: 2rem 1rem 2.5rem; }
-        .logo-img { height: 38px; }
-        .avatar { width: 92px; height: 92px; }
-        .link-icon { width: 44px; height: 44px; border-radius: 12px; }
-        .link-title { font-size: 0.95rem; }
-        .link-sub { font-size: 0.8rem; }
-      }
-
       @media (prefers-reduced-motion: reduce) {
         .reveal { opacity: 1; transform: none; animation: none; }
         .ticker-track, .status-dot { animation: none; }
@@ -464,26 +445,20 @@
     <div class="page">
       <canvas class="rain-canvas" id="rain-canvas" aria-hidden="true"></canvas>
 
-      <header class="site-header">
-        <div class="header-inner">
-          <a href="https://galfercollective.com" aria-label="Galfer Collective home">
-            <img src="assets/GC-white.svg" alt="Galfer Collective" class="logo-img" />
-          </a>
-          <button type="button" class="share-btn" id="share-btn" aria-label="Share this page">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
-          </button>
-        </div>
-      </header>
-
+      <div class="shell">
       <main>
+        <button type="button" class="share-btn" id="share-btn" aria-label="Share this page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
+        </button>
+
         <section class="profile">
           <div class="avatar reveal" style="--i: 0">
-            <img src="assets/favicon.png" alt="" />
+            <img src="assets/gc-icon.png" alt="" />
           </div>
-          <span class="status-pill reveal" style="--i: 1"><span class="status-dot"></span>Taking new clients</span>
-          <h1 class="profile-name reveal" style="--i: 2">Galfer <span class="accent">Collective</span></h1>
+          <span class="status-pill reveal" style="--i: 1"><span class="status-dot"></span>Marketing for event pros</span>
+          <h1 class="profile-name reveal" style="--i: 2"><img class="wordmark" src="assets/gc-wordmark.png" alt="Galfer Collective" width="1197" height="91" /></h1>
           <p class="profile-bio reveal" style="--i: 3">
-            Conversion-engineered marketing for ambitious brands. Pick where you want to start.
+            We market the experiences event pros create, so they&rsquo;re easier to discover and book.
           </p>
         </section>
 
@@ -589,6 +564,7 @@
       <footer class="site-footer">
         &copy; <span id="year">2026</span> <a href="https://galfercollective.com" target="_blank" rel="noopener">Galfer Collective</a>
       </footer>
+      </div>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
