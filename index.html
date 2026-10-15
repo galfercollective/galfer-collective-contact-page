@@ -224,27 +224,15 @@
         position: relative;
         display: flex;
         width: max-content;
-        gap: 0.35rem;
-        margin: 0 auto 2.25rem;
+        gap: 0.6rem;
+        margin: 0 auto 2rem;
         padding: 0;
-      }
-      .services::before {
-        content: "";
-        position: absolute;
-        left: 26px;
-        right: 26px;
-        top: 16px;
-        height: 2px;
-        border-radius: 999px;
-        background: rgba(176, 179, 214, 0.35);
       }
       .service {
         position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.4rem;
-        width: 52px;
       }
       .service-dot {
         width: 32px;
@@ -263,12 +251,12 @@
       .service--indigo { --dot: var(--indigo); }
       .service--indigo .service-dot { color: var(--white); }
       .service-label {
-        font-size: 0.62rem;
-        font-weight: 600;
-        line-height: 1.25;
-        letter-spacing: 0.02em;
-        color: var(--muted);
-        text-align: center;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
       }
 
       /* —— Link stack —— */
