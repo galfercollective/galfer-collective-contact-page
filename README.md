@@ -10,10 +10,10 @@ Open `index.html` and change the `href` on each card in the `<ul class="links">`
 
 | Card | Current link |
 | --- | --- |
-| Book a call | `https://cal.com/zyrene-fernandez/strategy-call` |
-| Find your growth blocker | `https://inquire.galfercollective.com/#diagnostic` |
-| Join our newsletter | `https://www.galfercollective.com/newsletter` |
-| Visit our website | `https://galfercollective.com` |
+| Book a Strategy Call | `https://cal.com/zyrene-fernandez/strategy-call` |
+| Find Your Growth Blocker | `https://inquire.galfercollective.com/#diagnostic` |
+| Join Our Newsletter | `https://www.galfercollective.com/newsletter` |
+| Visit Our Website | `https://galfercollective.com` |
 
 Clicks are sent to Google Analytics as `link_click` events (label = the card's `data-track`).
 
