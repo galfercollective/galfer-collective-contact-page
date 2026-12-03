@@ -10,7 +10,7 @@ Open `index.html` and change the `href` on each card in the `<ul class="links">`
 
 | Card | Current link |
 | --- | --- |
-| Book a Strategy Call | `https://cal.com/galfercollective/strategy-call` |
+| Book a Discovery Call | `https://cal.com/galfercollective/discovery-call` |
 | Find Your Growth Blocker | `https://www.galfercollective.com/vendor-diagnostic` |
 | Join Our Newsletter | `https://www.galfercollective.com/newsletter` |
 | Visit Our Website | `https://galfercollective.com` |
